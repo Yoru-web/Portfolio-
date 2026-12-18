@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio | Aspiring AI Engineer</title>
+<meta name="claude:search" content="Personal portfolio website of a B.Sc AIML second-year student from Navi Mumbai, India. Shows skills with animated bars, a projects section (currently in progress), and a contact form. Clean white and navy design with a dark mode toggle.">
+
+<!--
+=====================================================================
+  EDIT HERE: Name, About, Skills, Projects, Links
+  Change ONLY the PROFILE block just below (inside the quotes).
+  Everything else updates automatically.
+=====================================================================
+-->
+<script>
+const PROFILE = {
+  name: "Yashvi Vishwakarma",                         // <-- EDIT HERE: your name
+  titles: ["Aspiring AI Engineer", "AIML Student", "Machine Learning Learner"], // typing effect
+  about: "I’m a B.Sc AIML second-year student from Navi Mumbai, India. I enjoy turning raw data into clear insights and simple machine learning models. I’m looking for a part-time internship in AIML, Data Science or Data Analytics.", // <-- EDIT HERE: about
+  location: "Navi Mumbai, India",
+  phone: "+91 9326130464",                // <-- EDIT HERE: phone number
+  email: "yashviv75@gmail.com",              // <-- EDIT HERE
+  linkedin: "https://www.linkedin.com/in/yashvi-vishwakarma-550b93335",   // <-- EDIT HERE
+  github: "https://github.com/Yoru-web",             // <-- EDIT HERE
+  resume: "#",                               // <-- EDIT HERE: paste your resume link (Google Drive share link)
+  skills: [                                  // <-- EDIT HERE: name + level (0-100)
+    { name: "Python", level: 80 },
+    { name: "SQL", level: 70 },
+    { name: "Pandas", level: 75 },
+    { name: "Power BI", level: 65 },
+    { name: "Machine Learning", level: 65 }
+  ],
+  tools: ["Google Sheets", "Scikit-learn", "Jupyter", "Git"], // small tags under skills
+  projects: [                                // <-- EDIT HERE: add finished projects here (empty = shows "in progress")
+    // Example to copy when a project is done:
+    // { title: "Project Name", category: "AIML", art: "model", description: "What it does.", tech: ["Python"], link: "https://..." },
+  ]
+};
+</script>
+<!-- ================= END OF EDIT SECTION ================= -->
+
+<style>
+:root{
+  --bg:#ffffff; --surface:#f5f7fb; --card:#ffffff; --text:#0b1730; --muted:#55627d;
+  --accent:#0b1f4d; --accent-text:#ffffff; --line:#e1e6f0; --bar:#0b1f4d; --shadow:0 10px 30px rgba(11,31,77,.12);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a1226; --surface:#0f1a35; --card:#101c3a; --text:#eaf0ff; --muted:#9aa8c7;
+    --accent:#8fb2ff; --accent-text:#0a1226; --line:#1f2e55; --bar:#8fb2ff; --shadow:0 10px 30px rgba(0,0,0,.4);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0a1226; --surface:#0f1a35; --card:#101c3a; --text:#eaf0ff; --muted:#9aa8c7;
+  --accent:#8fb2ff; --accent-text:#0a1226; --line:#1f2e55; --bar:#8fb2ff; --shadow:0 10px 30px rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;transition:background .3s,color .3s;overflow-x:hidden}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+a{color:inherit;text-decoration:none}
+
+/* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-weight:700;font-size:15px}
+.logo span{color:var(--muted)}
+.links{display:flex;gap:16px;align-items:center;font-size:14px;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.toggle{border:1px solid var(--line);background:var(--surface);color:var(--text);width:38px;height:38px;border-radius:10px;font-size:17px;cursor:pointer}
+@media(max-width:520px){.links .hide-sm{display:none}}
+
+/* hero */
+.hero{padding:56px 0 48px}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);background:var(--surface);padding:4px 10px;border-radius:999px;color:var(--muted);margin-bottom:18px}
+.hero h1{font-size:clamp(34px,9vw,56px);line-height:1.1;letter-spacing:-1px;margin-bottom:10px}
+.typing{font-size:clamp(16px,4.5vw,22px);color:var(--muted);min-height:34px}
+.cursor{display:inline-block;width:2px;height:1.1em;background:var(--text);margin-left:2px;vertical-align:-3px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.about{margin:18px 0 26px;color:var(--muted);max-width:560px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{padding:12px 18px;border-radius:10px;font-weight:600;font-size:14px;border:1px solid var(--accent);cursor:pointer;transition:transform .2s,box-shadow .2s;display:inline-block;font-family:inherit}
+.btn:hover,.btn:active{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn.primary{background:var(--accent);color:var(--accent-text)}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.stats{display:flex;gap:26px;margin-top:34px;padding-top:22px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.stats b{display:block;font-size:20px}
+.stats span{font-size:12px;color:var(--muted)}
+
+/* sections */
+section{padding:48px 0;border-top:1px solid var(--line)}
+.label{font-size:12px;color:var(--muted);margin-bottom:6px}
+h2{font-size:26px;letter-spacing:-.5px;margin-bottom:24px}
+
+/* skills */
+.skill{margin-bottom:18px}
+.skill .row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;font-weight:600}
+.skill .row span:last-child{color:var(--muted);font-weight:400}
+.track{height:8px;background:var(--surface);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--bar);border-radius:99px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font-size:12px;padding:5px 11px;border-radius:8px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+
+/* projects */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{font-family:inherit;font-size:13px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer}
+.filters button.on{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.grid{display:grid;gap:18px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+.card:hover,.card:active{transform:translateY(-6px);box-shadow:var(--shadow)}
+.card.hide{display:none}
+.card svg{display:block;width:100%;height:auto;background:var(--surface);border-bottom:1px solid var(--line)}
+.card .body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .cat{font-size:11px;color:var(--muted)}
+.card h3{font-size:19px}
+.card p{font-size:14px;color:var(--muted)}
+.card .btn{margin-top:auto;text-align:center}
+
+/* contact */
+form{display:grid;gap:12px;margin-top:6px}
+input,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
+input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+textarea{min-height:110px;resize:vertical}
+.status{font-size:13px;color:var(--muted);min-height:20px}
+.contact-links{display:flex;flex-direction:column;gap:8px;margin-bottom:22px;font-size:15px}
+.contact-links a{border-bottom:1px dashed var(--muted);width:fit-content}
+
+footer{padding:26px 0 34px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#home" class="logo mono" id="navName">&lt;name<span>/&gt;</span></a>
+    <div class="links">
+      <a href="#skills" class="hide-sm">Skills</a>
+      <a href="#projects" class="hide-sm">Projects</a>
+      <a href="#contact">Contact</a>
+      <button class="toggle" id="themeBtn" aria-label="Toggle dark or light mode">🌙</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="wrap">
+    <span class="tag mono">● Open to part-time internships</span>
+    <h1 id="heroName"></h1>
+    <div class="typing mono"><span id="typed"></span><span class="cursor"></span></div>
+    <p class="about" id="about"></p>
+    <div class="btns">
+      <a class="btn primary" id="resumeBtn" href="#">Download Resume</a>
+      <a class="btn ghost" id="liBtn" href="#" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" id="ghBtn" href="#" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="stats">
+      <div><b>B.Sc AIML</b><span>2nd Year</span></div>
+      <div><b id="locStat"></b><span>Location</span></div>
+      <div><b id="projStat"></b><span>Projects</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="label mono">01 / skills</div>
+    <h2>What I work with</h2>
+    <div id="skillList"></div>
+    <div class="chips" id="tools"></div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="label mono">02 / projects</div>
+    <h2>Selected work</h2>
+    <div class="filters" id="filters">
+      <button class="on" data-f="All">All</button>
+      <button data-f="Data Analytics">Data Analytics</button>
+      <button data-f="AIML">AIML</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="label mono">03 / contact</div>
+    <h2>Let’s connect</h2>
+    <div class="contact-links">
+      <a id="mailLink" href="#"></a>
+      <a id="phoneLink" href="#"></a>
+      <a id="liLink" href="#" target="_blank" rel="noopener">LinkedIn profile</a>
+    </div>
+    <form id="form">
+      <input id="fName" placeholder="Your name" required autocomplete="name">
+      <input id="fEmail" type="email" placeholder="Your email" required autocomplete="email">
+      <textarea id="fMsg" placeholder="Your message" required></textarea>
+      <button class="btn primary" type="submit">Send Message</button>
+      <div class="status" id="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer><div class="wrap mono" id="foot"></div></footer>
+
+<script>
+(function(){
+  var P = PROFILE, $ = function(i){return document.getElementById(i)};
+
+  /* theme */
+  var root = document.documentElement, btn = $('themeBtn');
+  function isDark(){
+    var t = root.getAttribute('data-theme');
+    return t ? t==='dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function paint(){ btn.textContent = isDark() ? '☀️' : '🌙'; }
+  btn.onclick = function(){ root.setAttribute('data-theme', isDark() ? 'light' : 'dark'); paint(); };
+  paint();
+
+  /* text */
+  $('navName').innerHTML = '&lt;' + P.name.split(' ')[0].toLowerCase() + '<span>/&gt;</span>';
+  $('heroName').textContent = P.name;
+  $('about').textContent = P.about;
+  $('resumeBtn').href = P.resume;
+  $('liBtn').href = P.linkedin; $('ghBtn').href = P.github; $('liLink').href = P.linkedin;
+  $('mailLink').href = 'mailto:' + P.email; $('mailLink').textContent = P.email;
+  $('phoneLink').href = 'tel:' + P.phone.replace(/\s/g, ''); $('phoneLink').textContent = P.phone;
+  $('locStat').textContent = P.location.split(',')[0];
+  $('projStat').textContent = P.projects.length || 'In progress';
+  $('foot').textContent = '© ' + new Date().getFullYear() + ' ' + P.name + ' · Built with HTML, CSS & JS';
+  document.title = P.name + ' | Aspiring AI Engineer';
+
+  /* typing effect */
+  var ti = 0, ci = 0, del = false, el = $('typed');
+  (function tick(){
+    var w = P.titles[ti];
+    el.textContent = w.slice(0, ci);
+    var d = del ? 40 : 85;
+    if(!del && ci === w.length){ del = true; d = 1400; }
+    else if(del && ci === 0){ del = false; ti = (ti+1) % P.titles.length; d = 350; }
+    else { ci += del ? -1 : 1; }
+    setTimeout(tick, d);
+  })();
+
+  /* skills */
+  P.skills.forEach(function(s){
+    var d = document.createElement('div'); d.className = 'skill reveal';
+    d.innerHTML = '<div class="row"><span>'+s.name+'</span><span class="mono">'+s.level+'%</span></div><div class="track"><div class="fill" data-w="'+s.level+'"></div></div>';
+    $('skillList').appendChild(d);
+  });
+  P.tools.forEach(function(t){
+    var c = document.createElement('span'); c.className = 'chip mono'; c.textContent = t; $('tools').appendChild(c);
+  });
+
+  /* project pictures (inline SVG, no external images) */
+  function art(type){
+    var h = '<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Project preview">';
+    if(type === 'chart'){
+      var bars = [60,95,75,125,100,150], i;
+      h += '<rect x="24" y="20" width="110" height="14" rx="4" fill="currentColor" opacity=".25"/>';
+      for(i=0;i<bars.length;i++){
+        h += '<rect x="'+(34+i*42)+'" y="'+(180-bars[i])+'" width="28" height="'+bars[i]+'" rx="5" fill="currentColor" opacity="'+(0.35+i*0.1)+'"/>';
+      }
+      h += '<polyline points="48,120 90,95 132,105 174,70 216,80 258,45" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>';
+      h += '<circle cx="345" cy="80" r="38" fill="none" stroke="currentColor" stroke-width="14" opacity=".3"/><path d="M345 42a38 38 0 0 1 38 38" fill="none" stroke="currentColor" stroke-width="14"/>';
+    } else {
+      var pts = [[50,150],[80,130],[110,138],[140,105],[170,110],[200,85],[230,90],[260,60],[290,64],[320,40],[350,48]], j;
+      h += '<line x1="30" y1="170" x2="380" y2="170" stroke="currentColor" opacity=".3"/><line x1="30" y1="20" x2="30" y2="170" stroke="currentColor" opacity=".3"/>';
+      for(j=0;j<pts.length;j++){ h += '<circle cx="'+pts[j][0]+'" cy="'+pts[j][1]+'" r="5" fill="currentColor" opacity=".55"/>'; }
+      h += '<line x1="40" y1="155" x2="360" y2="38" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>';
+    }
+    return h + '</svg>';
+  }
+
+  /* projects */
+  if(!P.projects.length){
+    $('filters').style.display = 'none';
+    var e0 = document.createElement('div'); e0.className = 'reveal';
+    e0.style.cssText = 'grid-column:1/-1;border:1px dashed var(--line);border-radius:16px;padding:28px 20px;background:var(--surface);text-align:center;color:var(--muted)';
+    e0.innerHTML = '<div style="font-size:28px">🛠️</div><h3 style="color:var(--text);margin:8px 0 6px">Projects in progress</h3><p style="font-size:14px">I’m currently building my first Data Analytics and AIML projects. They will be added here once completed.</p>';
+    $('grid').appendChild(e0);
+  }
+  P.projects.forEach(function(p){
+    var c = document.createElement('article'); c.className = 'card reveal'; c.dataset.cat = p.category;
+    c.innerHTML = '<div style="color:var(--accent)">'+art(p.art)+'</div><div class="body"><span class="cat mono">'+p.category+'</span><h3>'+p.title+'</h3><p>'+p.description+'</p><div class="chips" style="margin:0">'+p.tech.map(function(t){return '<span class="chip mono">'+t+'</span>'}).join('')+'</div><a class="btn primary" href="'+p.link+'" target="_blank" rel="noopener">View Project</a></div>';
+    $('grid').appendChild(c);
+  });
+  $('filters').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    [].forEach.call($('filters').children, function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+    [].forEach.call(document.querySelectorAll('.card'), function(c){
+      c.classList.toggle('hide', b.dataset.f !== 'All' && c.dataset.cat !== b.dataset.f);
+    });
+  });
+
+  /* scroll reveal + animated bars */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        var f = e.target.querySelector('.fill'); if(f) f.style.width = f.dataset.w + '%';
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:.15});
+  [].forEach.call(document.querySelectorAll('.reveal'), function(n){ io.observe(n); });
+
+  /* contact form: opens the email app with your message filled in */
+  $('form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var n = $('fName').value, m = $('fMsg').value, em = $('fEmail').value;
+    var body = m + '\n\nFrom: ' + n + ' (' + em + ')';
+    $('status').textContent = 'Opening your email app… If nothing opens, email me at ' + P.email + '.';
+    window.location.href = 'mailto:' + P.email + '?subject=' + encodeURIComponent('Portfolio message from ' + n) + '&body=' + encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>
